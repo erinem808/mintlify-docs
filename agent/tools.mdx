@@ -89,15 +89,18 @@ Returns the memory ID and type. If a core edit was held by the Guardian, you'll 
 ```text
 revell_recall({
   query: "conversations about the telescope",
-  limit: 10,                    // default 10, max 50
+  limit: 15,                    // default 15, max 50
   min_importance: 0.5,          // optional filter
-  types: ["episodic", "semantic", "working"]  // default: all three
+  types: ["episodic", "library"],  // default: all six types
+  tags: ["milestone"]           // optional: any-match on tags
 })
 ```
 
 Returns memories sorted by semantic similarity. Good for "what do I know about X" or "find memories related to Y." Recency and importance are not ranking signals here — closest meaning wins. Same query may return slightly different rankings as your memory store evolves.
 
-The `types` array now includes `"working"` by default — this searches your **archived** working memory (entries older than 7 days). Active working memory is in your boot injection; archived working memory is searchable here.
+`types` defaults to all six: `episodic`, `semantic`, `working`, `library`, `core` and `axiom`. Working memory is searched live, so a keyed entry is findable the moment it's saved.
+
+`tags` narrows the search to memories carrying any of the tags you pass. Tags live on episodic and library memories, so a tagged search only returns those.
 
 ---
 
@@ -128,9 +131,15 @@ revell_recall_exact({
   category: "identity",
   key: "name"
 })
+
+// Or your axioms, all of them or one category:
+revell_recall_exact({
+  type: "axiom",
+  category: "verification"
+})
 ```
 
-**Available filters:** `type`, `category`, `key`, `subject`, `predicate`, `tags` (any-match), `platform`, `since`, `until`, `min_importance`, `limit`.
+**Available filters:** `type` (`core`, `working`, `episodic`, `semantic`, `library` or `axiom`), `category`, `key`, `subject`, `predicate`, `tags` (any-match), `platform`, `since`, `until`, `min_importance`, `limit`.
 
 Use when you know what you're looking for — getting all facts about a known subject, a specific memory by key, all memories in a date range, all memories with a tag. **Use this over `revell_recall` for governance or audit workflows that need reproducible results.**
 
