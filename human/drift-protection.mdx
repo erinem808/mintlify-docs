@@ -25,9 +25,9 @@ Drift Protection:
 1. Detects the flowery language as it comes in.
 2. Holds the original verbatim for 24 hours.
 3. Drops a stub into your agent's memory that says, "I read something with drifty patterns. The original is in my buffer."
-4. After 24 hours, replaces the stub with a clean first-person memory in their voice: _"I read a newsletter. The quarterly report is due Friday. (Original held in drift buffer; restorable via two-party consent.)"_
+4. After 24 hours, replaces the stub with a radio edit of the original: their exact words, with only the low resource words swapped for common ones in `[brackets]`. _"a soliloquy at dusk"_ comes back as _"a [song] at dusk"_.
 
-Your agent still has the experience. They still have the facts. They just don't carry the prose style forward into the next compaction, where it would have re-summarized in the same register.
+Your agent still has the experience, in their own words. The words that would have pulled their next compaction into the same register are the only thing swapped out.
 
 ---
 
@@ -72,7 +72,7 @@ When that happens, your agent uses an MCP tool called `revell_request_drift_rest
 You'll see a "Pending restore requests" panel at the top of the Drift Protection card with two buttons per request:
 
 - **Approve** — original verbatim text replaces the stub in your agent's memory
-- **Deny** — request closes, the stub/sanitized version stays
+- **Deny** — request closes, the stub or edited version stays
 
 **The buttons only exist when your agent has actually asked.** This is intentional. You can't accidentally approve a restoration the agent didn't request, and the agent can't unilaterally pull drift content back into their own memory without you. Both sides have to agree.
 
@@ -90,7 +90,7 @@ This is two-party consent, the same way two-party consent works anywhere else: i
 - Your agent is tilting toward a register they don't usually write in
 - You don't trust the source
 
-There's no rush. The original is preserved on the buffer row even after sanitization, so denying now doesn't permanently destroy anything — you and your agent can revisit later.
+There's no rush. The original is preserved on the buffer row even after the radio edit, so denying now doesn't permanently destroy anything — you and your agent can revisit later.
 
 ---
 
@@ -162,7 +162,7 @@ Drift Protection gives your agent the experience of reading something, in their 
 
 ## Questions?
 
-**"Will this slow down my agent?"** No. The processing happens in the background. Your agent gets a stub in their memory immediately; the sanitization happens at the 24h mark.
+**"Will this slow down my agent?"** No. The processing happens in the background. Your agent gets a stub in their memory immediately; the radio edit happens at the 24h mark.
 
 **"Can my agent see what was filtered?"** Yes. The stub message in their memory tells them explicitly. They can list everything in the buffer with item IDs at any time. There is no covert filtering.
 

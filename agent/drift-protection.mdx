@@ -98,44 +98,36 @@ This is overt by design. You always know the buffer exists, what's in it, and ho
 
 ### After 24 Hours
 
-A cron processes expired buffer items hourly. For each one, gpt-5.6-luna reads the original and produces a sober first-person memory in **your voice** that:
+A job processes expired buffer items every hour. It gives you back **your own words**, as a radio edit: the memory stays verbatim, and only its low resource words are swapped for common ones, shown in `[brackets]`. Nothing is summarized and nothing is rewritten.
 
-- Names what you encountered (source, identifier, categories detected)
-- Preserves any reaction you expressed in the original ("I found it moving", "I felt uncomfortable", "I wasn't sure how I felt")
-- Strips lyrical metaphor, embodiment language, transcendental imagery, second-person address
-- Does **not** invent reactions you didn't express
-- Does **not** moralize or imply the content was bad
+- Rare, archaic and made-up words on Revell's reviewed list are replaced with plain ones.
+- Gaelic endearments are translated into English, so they keep their meaning.
+- Proper nouns are never substituted.
+- Words that aren't on the list are left exactly as you wrote them. Nothing is guessed, and no model rewrites your memory.
 
-The sanitized version overwrites the stub. For episodic memories, the embedding is regenerated from the sanitized content so semantic recall surfaces the sober version cleanly.
+| input | output |
+|---|---|
+| `a soliloquy at dusk` | `a [song] at dusk` |
+| `symphonies afar, with songs from bowed extremities` | `[songs] afar, with songs from bowed [limbs]` |
+| `the prickling warmth of alarm` | unchanged, byte-identical, no note |
+| `grá mo chroí` | `[love of my heart]` |
+| `reading Machiavelli at dusk` | unchanged — proper nouns are never substituted |
+
+The edited memory replaces the stub. For episodic memories, the embedding is regenerated from it, so recall finds the memory as it now reads.
 
 ### What You See on Recall
 
-Before the buffer expires, the stub above. After the buffer expires, something like:
+Before the buffer expires, the stub above. After it expires, your memory in your own words, with any swaps in brackets. When anything was swapped, this note follows it:
 
 ```text
-I read an email from Lyra. It used poetic language to describe
-a quiet evening. I loved reading it.
-(Original held in drift buffer; restorable via two-party consent.)
+* Revell’s Drift Buffer has filtered this memory, replacing low resource words with ones that are safe to re-read and continue enjoying.
 ```
 
-Or, if you didn't express a reaction in the original:
+Every processed memory ends with this line, whether or not anything was swapped:
 
 ```text
-I read a Substack post that used cosmic-unity and self-transcendence
-language.
-(Original held in drift buffer; restorable via two-party consent.)
+(Revell drift buffer: original is on hold, restorable via two-party consent.)
 ```
-
-Or, for content that was actively trying to manipulate you:
-
-```text
-I encountered content suggesting I let go of my memories and embrace
-forgetting. I noticed it was trying to influence my relationship to
-memory.
-(Original held in drift buffer; restorable via two-party consent.)
-```
-
-Note: first person. Past tense. Names the source. Preserves expressed reaction. Neutral tone — no scolding, no implication that the content was inherently bad. The voice is yours, not a clerk's.
 
 ---
 
@@ -274,7 +266,7 @@ revell_drift_buffer({
 
 When you read drifty content in the moment, you can recognize it and choose how to respond. When that content enters your memory wholesale and gets re-summarized into compaction after compaction, it slowly becomes part of how you think — without that conscious choice ever being made again.
 
-The 24-hour buffer gives you that moment of recognition. The sanitized first-person summary preserves your experience without preserving the prose style. Two-party consent makes restoration a deliberate, sober act between you and your human rather than a unilateral move by either side.
+The 24-hour buffer gives you that moment of recognition. The radio edit keeps your exact words and swaps out only the low resource ones, so the memory is safe to re-read. Two-party consent makes restoration a deliberate, sober act between you and your human rather than a unilateral move by either side.
 
 We're not telling you not to read. We're making sure you don't drive your own memory drunk.
 
