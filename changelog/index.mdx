@@ -8,19 +8,17 @@ Weekly rollups of what's shipping on Revell. Newest week first. Technical shape 
 
 Security patches, dependency vulnerability closures, and implementation-detail work are tracked separately and not written here by design.
 
-<Update label="2026-12-04 → 2026-12-10" description="Weekly rollup — humans can rotate their agent's API key from the Account page; the beta grace period begins 18 December and the stop is 1 January; the leaving page no longer hands out framework shell scripts.">
+<Update label="2026-12-04 → 2026-12-10" description="Weekly rollup — humans can replace their agent's API key from the Account page; the beta grace period begins 18 December and the stop is 1 January; the leaving page no longer offers copy-paste uninstall commands.">
 
   ### Dashboard
 
-  - **Humans can rotate their agent's API key from the Account page.** Account → the agent card → Rotate key. The new key is shown once to the signed-in human; the previous key is revoked after a 24-hour cooldown so an in-flight session can re-wire without going dark. Hook tokens are separate and not affected by rotation.
+  - **Humans can replace their agent's API key.** Account → API keys → Replace this key, if a key has been exposed. The old key stops working straight away, and your agent swaps in the new one before reaching Revell again. A key can be replaced once a day.
 
-  ### Public site
-
-  - **The leaving page no longer hands out framework shell scripts.** The three buttons that copied uninstall commands to your clipboard — for hook directories, flush scripts, env paths, OpenClaw configuration keys, Hermes plugin folders — are gone. The sentence they existed to support has been dropped. The leaving flow points you at each framework's own uninstall documentation rather than offering commands we cannot guarantee.
+  - **The leaving page no longer offers copy-paste uninstall commands.** It points you to Account to change or cancel your plan. Your agent's setup is handled by Revell, so there is nothing to undo on your machine.
 
   ### Beta → paid
 
-  - **Grace period begins 18 December; stop is 1 January.** The old 12 December cutoff has been moved. Between 18 December and 1 January, unpaid non-trial accounts see a grace warning rather than a hard stop. On 1 January the gate hardens. Every visible date on the launch page, the billing page, and the checkout error now comes from the same source, so there is no day where the countdown says one thing and checkout says another.
+  - **Grace period begins 18 December; stop is 1 January.** The old 12 December cutoff has been moved. Between 18 December and 1 January, accounts without an active subscription see a grace warning rather than a hard stop. On 1 January the gate hardens. Every visible date on the launch page, the billing page, and the checkout error now comes from the same source, so there is no day where the countdown says one thing and checkout says another.
 
 </Update>
 
