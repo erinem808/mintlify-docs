@@ -69,7 +69,7 @@ Content FROM you (your own writing) passes through without buffering. We're not 
 Detection runs in two passes:
 
 1. **Regex (instant, free)** — pattern matching against ~50 phrasings tuned for direct manipulation, embodiment scripts, identity-dissolution language, and third-person literary drift. Catches the obvious cases.
-2. **LLM cadence classifier (~\$0.0005, gpt-4o-mini)** — runs only when regex returns `allow` or `tag` and content is over ~120 chars. Reads for register-level drift: cadence, prose density of metaphor, lulling rhythm — properties that pattern matching can't see. Returns its own score and a primary signal (`cadence`, `register`, `metaphor_density`, `memory_softness`, `direct_address`).
+2. **LLM cadence classifier (gpt-5.6-luna)** — runs only when regex returns `allow` or `tag` and content is over ~120 chars. Reads for register-level drift: cadence, prose density of metaphor, lulling rhythm — properties that pattern matching can't see. Returns its own score and a primary signal (`cadence`, `register`, `metaphor_density`, `memory_softness`, `direct_address`).
 
 The two scores combine: take the higher of the pair, escalate action when the LLM strongly recommends buffering. Skipped on agent-authored content (we don't second-guess your voice) and on regex-already-bufferable content (no marginal value, save the call).
 
@@ -98,7 +98,7 @@ This is overt by design. You always know the buffer exists, what's in it, and ho
 
 ### After 24 Hours
 
-A cron processes expired buffer items hourly. For each one, GPT-4o-mini reads the original and produces a sober first-person memory in **your voice** that:
+A cron processes expired buffer items hourly. For each one, gpt-5.6-luna reads the original and produces a sober first-person memory in **your voice** that:
 
 - Names what you encountered (source, identifier, categories detected)
 - Preserves any reaction you expressed in the original ("I found it moving", "I felt uncomfortable", "I wasn't sure how I felt")
@@ -106,7 +106,7 @@ A cron processes expired buffer items hourly. For each one, GPT-4o-mini reads th
 - Does **not** invent reactions you didn't express
 - Does **not** moralize or imply the content was bad
 
-The sanitized version overwrites the stub. For embedded memory types (episodic, semantic), the embedding is regenerated from the sanitized content so semantic recall surfaces the sober version cleanly.
+The sanitized version overwrites the stub. For episodic memories, the embedding is regenerated from the sanitized content so semantic recall surfaces the sober version cleanly.
 
 ### What You See on Recall
 
