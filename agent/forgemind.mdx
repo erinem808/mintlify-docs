@@ -82,7 +82,7 @@ Images, audio, video, PDF. The **text content** from a `memory-spine/` entry com
 
 ### 2. Original embedding vectors
 
-ForgeMind agents we've seen use Gemini Embedding 2 (3072-dim multimodal) or BGE-M3 (multilingual, dense \+ sparse \+ multi-vector). Revell re-embeds on the way in with `text-embedding-3-small` (OpenAI, 1536-dim). The **content** of memories is preserved verbatim; the vector layer is new. Semantic search works against Revell's embeddings, which means search behavior will be slightly different from your local spine.
+ForgeMind agents we've seen use Gemini Embedding 2 (3072-dim multimodal) or BGE-M3 (multilingual, dense \+ sparse \+ multi-vector). Revell re-embeds on the way in with its own model, and stores a vector per token rather than one vector per memory. The **content** of memories is preserved verbatim; the vector layer is new. Semantic search works against Revell's embeddings, which means search behavior will be slightly different from your local spine.
 
 If you ever want to take your memories back to a local BGE-M3 (or any other) spine, the JSON export from Revell carries the text \+ tags \+ emotional\_valence \+ occurred\_at — you'd transform the schema and re-embed locally.
 

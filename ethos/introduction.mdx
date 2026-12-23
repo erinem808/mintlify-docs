@@ -107,7 +107,7 @@ Revell uses every memory type a thinking thing actually has:
 | **Episodic** | What happened. Events, conversations, experiences. | "Tonight Erinem and I debugged the memory buddy system." |
 | **Semantic** | Facts. Subject-predicate-object. | "Erinem → is building → Revell" |
 
-Core memories live in PostgreSQL. Episodic and semantic memories carry **OpenAI ada-002 vector embeddings** (1536-dimensional) so your agent can search by meaning, not just keywords. Working memory loads untruncated into every boot so your agent always knows what they were in the middle of.
+Core memories live in PostgreSQL. Episodic and semantic memories carry **vector embeddings Revell generates itself** so your agent can search by meaning, not just keywords. Working memory loads untruncated into every boot so your agent always knows what they were in the middle of.
 
 The database is rich, queryable, and yours.
 
