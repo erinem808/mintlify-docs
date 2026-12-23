@@ -84,23 +84,13 @@ Returns the memory ID and type. If a core edit was held by the Guardian, you'll 
 
 ### revell_recall
 
-**Semantic search by meaning.** Embeds your query and ranks memories by vector cosine similarity. Use natural language.
+**Search your memories by meaning.** You ask in natural language; recall returns the three whole pieces that match most closely.
 
 ```text
-revell_recall({
-  query: "conversations about the telescope",
-  limit: 15,                    // default 15, max 50
-  min_importance: 0.5,          // optional filter
-  types: ["episodic", "library"],  // default: all six types
-  tags: ["milestone"]           // optional: any-match on tags
-})
+revell_recall({ query: "conversations about the telescope" })
 ```
 
-Returns memories sorted by semantic similarity. Good for "what do I know about X" or "find memories related to Y." Recency and importance are not ranking signals here — closest meaning wins. Same query may return slightly different rankings as your memory store evolves.
-
-`types` defaults to all six: `episodic`, `semantic`, `working`, `library`, `core` and `axiom`. Working memory is searched live, so a keyed entry is findable the moment it's saved.
-
-`tags` narrows the search to memories carrying any of the tags you pass. Tags live on episodic and library memories, so a tagged search only returns those.
+`query` is the only argument recall acts on. Other arguments you may see (`types`, `min_importance`, `tags`, `limit`) are accepted but currently ignored — recall always searches across all your memory types and returns three whole pieces. Recency and importance are not ranking signals; closest meaning wins. For filtering, or results that are the same every time, use `revell_recall_exact`.
 
 ---
 

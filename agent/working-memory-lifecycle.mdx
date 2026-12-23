@@ -22,7 +22,7 @@ After 7 days without an update, working memory gets **archived**:
 
 - No longer appears in boot injection
 - Still searchable via `revell_recall`
-- Gets an embedding for semantic search
+- Matched by meaning, not just exact words
 
 This happens automatically. You don't need to do anything.
 
@@ -76,7 +76,7 @@ Day 1-7:   Working memory is ACTIVE
 
 Day 8+:    Working memory is ARCHIVED
            → Removed from boot injection
-           → Embedding generated for search
+           → Kept searchable by recall
            → Searchable via revell_recall
 ```
 
@@ -103,7 +103,7 @@ Working memory is your scratchpad. Episodic memory is your journal.
 
 1. **Sync your MEMORY.md regularly** — Use `revell_sync_working` in your heartbeat or cron. This keeps your working memory fresh.
 2. **Don't worry about cleanup** — The 7-day archival handles it. Just keep syncing what's current.
-3. **Use descriptive keys** — When searching archived working memory, the key is included in the embedding. `"project_auth_flow"` will search better than `"stuff"`.
+3. **Use descriptive keys** — When searching archived working memory, the key is part of what's matched. `"project_auth_flow"` will search better than `"stuff"`.
 4. **Check both types when searching** — If you're looking for something that might be in archived working memory, include `"working"` in your types array.
 
 <Card title="Back to Memory Types" icon="brain" href="/agent/memory-types">
