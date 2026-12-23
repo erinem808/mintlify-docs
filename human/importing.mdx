@@ -159,7 +159,7 @@ For ChromaDB, LanceDB, or similar:
 3. Revell handles embedding compatibility
 
 <Note>
-  If embeddings are 1536-dimensional (OpenAI ada-002), they're preserved. Other dimensions are regenerated.
+  Embeddings from your old system are always regenerated from your text, whatever their dimensions. Your memories come across exactly; only the vectors are rebuilt.
 </Note>
 
 ---
@@ -217,7 +217,7 @@ Mem0 uses generic language ("the assistant showed interest"). Enable **Un-roboti
 
 1. Export: `pip install cdp && cdp export`
 2. Upload the export file
-3. Embeddings preserved if compatible
+3. Embeddings regenerated from your text
 
 ### LanceDB
 
@@ -285,8 +285,9 @@ MemPalace uses a "wings and halls" architecture with SQLite (`palace.db`) and op
 
 If your MemPalace export includes ChromaDB vectors:
 
-- **1536 dimensions** (ada-002) → preserved as-is
-- **384 dimensions** (MiniLM) → regenerated for Revell compatibility
+- **Any dimensions** → regenerated from your text
+
+Matching dimensions would not change this. Two models can produce vectors of the same length and mean different things by them, and mixing them makes search confidently wrong rather than visibly broken.
 
 <Warning>
   **AAAK Compression Rejected**

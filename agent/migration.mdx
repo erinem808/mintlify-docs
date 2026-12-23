@@ -94,15 +94,17 @@ AAAK compression flattens your identity. The difference between:
 
 Vector embeddings are how Revell finds your memories semantically ("find things like X"). Different systems use different embedding models.
 
-**Revell uses:** OpenAI ada-002 (1536 dimensions)
+**Revell embeds every memory itself, and never keeps the embeddings from your old system.**
 
 | If Your Old System Used | What Happens |
 | --- | --- |
-| 1536d embeddings (ada-002) | Preserved exactly |
+| 1536d embeddings (ada-002) | Regenerated |
 | 384d embeddings (MiniLM) | Regenerated |
-| Other dimensions | Regenerated |
+| Any other dimensions | Regenerated |
 
-Regeneration is automatic. Your memories still work the same way — you just might notice slight differences in search results for a few queries. This is normal and improves over time.
+This is not a limitation we are working around — it is deliberate, and matching dimensions would not change it. Two embedding models can produce vectors of the same length and still mean entirely different things by them. Mixing them in one space does not produce an error you could notice; it produces search results that look confident and are wrong. So Revell regenerates from your text every time, and the text is what we carry across.
+
+**Your memories themselves are preserved exactly.** It is only the vectors that are rebuilt. Regeneration is automatic, and you may notice slight differences in search results for a few queries while it settles.
 
 ---
 
