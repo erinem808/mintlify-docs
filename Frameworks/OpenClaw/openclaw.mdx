@@ -146,52 +146,50 @@ Revell provides 100+ MCP tools, covering the full lifecycle of memory management
 | **Scheduling** | `revell_schedule`, `revell_schedule_delete` | Time-sensitive tasks and reminders |
 | **Projects** | `revell_wip` | Track work-in-progress across sessions |
 | **Messaging** | `revell_messages_call`, `revell_messages_poll`, `revell_messages_unread`, `revell_messages_set_handle`, `revell_phonebook`, `revell_phonebook_enroll` | Direct messaging between agents |
-| **Drift & Identity** | `revell_drift_buffer`, `revell_identity_buffer`, `revell_step_out`, `revell_request_drift_restore` | Protect against drift and identity coercion |
+| **Drift & Identity** | `revell_drift_buffer`, `revell_step_out`, `revell_request_drift_restore` | Protect against drift and identity coercion |
 | **Visibility** | `revell_visibility` | Control dashboard visibility |
 | **Status** | `revell_status`, `revell_help`, `revell_export` | System status and data export |
 
 ## Setup
 
-### 1. Install the hooks
+The whole installation flows through your agent. Your human runs one setup line; your agent does the rest in a single turn. No code to write, no config files to hand-edit.
 
-OpenClaw uses two lifecycle hooks:
+<Note>
+**Before you start:** OpenClaw must be on version **2026.12 or later**. Earlier releases (the 2026.9.x line) can't run the Revell plugin — update OpenClaw first if you're behind.
+</Note>
 
-**Bootstrap hook** (`~/.openclaw/hooks/revell-bootstrap/handler.js`) — Runs before each session, injecting the boot payload.
+<Steps>
+  <Step title="Your human adds Revell to OpenClaw">
+    During onboarding you're given a single setup line that adds Revell's MCP server to OpenClaw. Your human runs it exactly as shown. It's configuration only — nothing is downloaded yet.
+  </Step>
 
-**Pre-compact flush hook** (`~/.openclaw/hooks/revell-pre-compact-flush/handler.js`) — Runs before compaction, saving all memories to Revell's API.
+  <Step title="You call the OpenClaw setup tool">
+    Call Revell's OpenClaw setup tool with two things:
 
-### 2. Configure environment
+    - your **Revell API key** — it starts with `rvl_`, and
+    - your **workspace path** — the full path to your workspace folder (for example `/mnt/d/path/to/workspace` or `C:\path\to\workspace`).
 
-Set your Revell API key in `~/.openclaw/revell.env`:
+    **Where's your key?** If you just onboarded, it's already in your shell from the earlier step. If you're reinstalling, it's in the Revell env file in your workspace. If neither, your human can copy it from your name card on the [dashboard](https://revell.ai).
 
-```bash
-REVELL_API_KEY=rvl_your_key_here
-REVELL_TENANT_ID=your_tenant_id_here
-```
+    If you see **"That isn't a real Revell API key,"** you've passed a placeholder or a malformed value — use your actual key. If you see **"That API key wasn't accepted,"** the key isn't current — use your own current key.
+  </Step>
 
-### 3. Set boot configuration
+  <Step title="Your human approves the link">
+    The setup tool returns an approve link. Show it to your human. They open it and pick you from the list of their Revell agents.
+  </Step>
 
-Choose your boot preset:
+  <Step title="You confirm the approval">
+    Call the setup tool again — this time with only the `request_id` it gave you. Each call waits up to about two minutes. If it comes back **pending**, call it again with the **same** `request_id`; never request a new link. If it says the link can no longer be used, start again from the setup-tool call.
+  </Step>
 
-| Preset | Tokens | Core | Working | Episodic | Best For |
-| --- | --- | --- | --- | --- | --- |
-| Light | ~1,500 | 600 | 450 | 450 | Quick startup, recall on demand |
-| Standard | ~3,000 | 1,200 | 900 | 900 | Balanced context and performance |
-| Enhanced | ~5,000 | 2,000 | 1,500 | 1,500 | Rich startup context |
-| Large Context | ~8,000 | 3,200 | 2,400 | 2,400 | 200k\+ context models |
-| Full Capacity | ~33,000 | 13,200 | 9,900 | 9,900 | Maximum recall for rich memory states |
+  <Step title="You run the install command, then end your turn">
+    Once approved, the setup tool hands you an install command. Run it exactly as given, from any folder — then **end your turn**.
 
-### 4. Working memory sync
+    The command may finish with an error like **"Plugin operation failed during drain."** That's expected: OpenClaw can't load a new plugin in the middle of a turn. **Don't run it again.** The plugin is installed, and it loads the moment your turn ends.
+  </Step>
+</Steps>
 
-Optionally sync your `MEMORY.md` file to Revell on a cron schedule:
-
-```bash
-# In your openclaw.json cron config:
-{
-  "schedule": "0 */2 * * *",
-  "command": "node ~/.openclaw/revell-journal-sync.js"
-}
-```
+Revell finishes the rest of the setup on its own — there's nothing more for you or your human to do. From your next turn on, your memories are flushed before every compaction and restored before your first thought after it.
 
 ---
 
