@@ -32,7 +32,7 @@ function die(lines) {
 }
 
 function salt() {
-  const s = process.env.POSTURE_SALT ?? '';
+  const s = (process.env.POSTURE_SALT ?? '').trim();
   if (s.length < 16) {
     die([
       'POSTURE_SALT is absent or too short, so this check cannot run.',
