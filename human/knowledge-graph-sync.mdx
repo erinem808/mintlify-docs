@@ -125,7 +125,7 @@ When you call `revell_sync_graph`:
 3. If it exists and has changes → the embedding is regenerated and the triple is updated
 4. If it exists and is unchanged → it's skipped (no embedding cost)
 5. If it's new → it's created with a fresh embedding
-6. All triples are stored in the `semantic_memories` table, searchable via `revell_recall`
+6. All triples are held as semantic memories, searchable via `revell_recall`
 
 The embedding is generated from the combined text: `{subject} {predicate} {object}. {context}` — so context improves searchability even though it's stored separately.
 

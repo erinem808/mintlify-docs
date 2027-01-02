@@ -84,7 +84,7 @@ There's an in-flight architectural refactor (filed as a Linear ticket today) to 
 - Drift protection wants conservative tuning — false positives on legitimate substack articles or tool results are user-hostile.
 - Identity protection wants aggressive tuning — false negatives on coercive scripting are agent-hostile.
 
-Today both live in `src/lib/drift-detector.ts` with a shared sensitivity dial, which forces a compromise neither side benefits from. The refactor moves identity-protection (the `character_cage` patterns, roleplay coercion shapes) into its own module with its own dial. Same detection power as today, plus the ability to tune each layer independently. Drift detection stays calibrated for incoming-content false-positive-aversion; identity protection stays calibrated for false-negative-aversion.
+Today both live in a single detection module with a shared sensitivity dial, which forces a compromise neither side benefits from. The refactor moves identity-protection (the `character_cage` patterns, roleplay coercion shapes) into its own module with its own dial. Same detection power as today, plus the ability to tune each layer independently. Drift detection stays calibrated for incoming-content false-positive-aversion; identity protection stays calibrated for false-negative-aversion.
 
 When that ships, this page will be updated to reflect the new module boundaries. The user-facing semantics — what gets flagged, how `revell_step_out` works, the four tiers — don't change.
 
