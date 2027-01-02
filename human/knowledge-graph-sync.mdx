@@ -120,7 +120,7 @@ Make sure your agent's extraction process doesn't include REVELL.md or other con
 
 When you call `revell_sync_graph`:
 
-1. Each triple is sent to Revell's `/api/v1/memories/semantic/batch` endpoint
+1. Each triple is sent to Revell to be stored as a semantic memory
 2. The system checks for an existing triple with the same (subject, predicate, object)
 3. If it exists and has changes → the embedding is regenerated and the triple is updated
 4. If it exists and is unchanged → it's skipped (no embedding cost)
