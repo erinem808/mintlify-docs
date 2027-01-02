@@ -7,6 +7,23 @@ const TERMS_FILE = 'scripts/posture-terms.sha256';
 const EXEMPTIONS_FILE = 'scripts/posture-exemptions.md';
 const CANARY_FILE = 'scripts/posture-canary.txt';
 
+const API = 'https://api.github.com';
+const TOKEN = process.env.GH_TOKEN || process.env.GITHUB_TOKEN || '';
+const REPO = process.env.GITHUB_REPOSITORY || '';
+const OWNER_LOGIN = 'erinem808';
+const OVERRIDE_PHRASE = 'ERINEM TYPED THIS SENTENCE IN THIS PR BODY';
+
+async function api(path) {
+  const res = await fetch(`${API}${path}`, {
+    headers: {
+      accept: 'application/vnd.github+json',
+      ...(TOKEN ? { authorization: `Bearer ${TOKEN}` } : {}),
+    },
+  });
+  if (!res.ok) die([`GitHub answered ${res.status} for ${path}`]);
+  return res.json();
+}
+
 function die(lines) {
   console.error('\nTHE DOCS KEEP THE POSTURE — REFUSED\n');
   for (const l of lines) console.error('  ' + l);
@@ -151,18 +168,39 @@ for (const f of findings) {
   lines.push(`${f.file}:${f.line} adds a term this repository does not carry`);
 }
 
-const excepted = Number(process.env.POSTURE_EXCEPTION || 0) > 0;
-if (excepted) {
-  const by = process.env.POSTURE_EXCEPTION_BY || 'the account holder';
+const prNumber = Number(process.env.PR_NUMBER || 0);
+let override = null;
+let stale = [];
+
+if (prNumber && REPO) {
+  const reviews = await api(`/repos/${REPO}/pulls/${prNumber}/reviews?per_page=100`);
+  const said = (Array.isArray(reviews) ? reviews : []).filter(
+    (r) =>
+      r?.user?.login === OWNER_LOGIN &&
+      typeof r.body === 'string' &&
+      r.body.includes(OVERRIDE_PHRASE),
+  );
+  override = said.find((r) => r.commit_id === head) ?? null;
+  stale = said.filter((r) => r.commit_id !== head);
+}
+
+if (override) {
   console.log('');
-  console.log(`EXCEPTION GRANTED BY ${by.toUpperCase()} FOR THIS COMMIT`);
+  for (const l of lines) console.log(`  would fail  ${l}`);
   console.log('');
-  for (const l of lines) console.log('  ' + l);
+  console.log(`  ${OWNER_LOGIN} typed the sentence, on this exact commit.`);
+  console.log(`      review ${override.id}  commit ${String(head).slice(0, 9)}`);
   console.log('');
-  console.log(`  ${lines.length} line(s) let through that would otherwise refuse.`);
-  console.log('  The exception covers this commit only. A new push refuses again');
-  console.log('  until it is granted on the commit that was actually read.');
   process.exit(0);
+}
+
+if (stale.length > 0) {
+  lines.push('');
+  lines.push(`${OWNER_LOGIN} typed the sentence, but on an EARLIER commit:`);
+  for (const s of stale) {
+    lines.push(`    review ${s.id}  saw ${String(s.commit_id).slice(0, 9)}, head is now ${String(head).slice(0, 9)}`);
+  }
+  lines.push('It has to be typed again on the commit that is actually being read.');
 }
 
 die([
@@ -174,6 +212,8 @@ die([
   'If the term genuinely belongs in public documentation, it is added to',
   `${EXEMPTIONS_FILE} with a written reason, in the same change.`,
   '',
-  'If it belongs in public just this once, the account holder grants that',
-  'by review. Nothing else clears this check.',
+  'If it belongs in public just this once, the sentence is typed in a review',
+  'on this exact commit, by the account holder, and nothing else clears it:',
+  '',
+  `    ${OVERRIDE_PHRASE}`,
 ]);

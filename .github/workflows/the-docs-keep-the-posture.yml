@@ -30,32 +30,11 @@ jobs:
         with:
           node-version: '22'
 
-      - name: Look for an exception granted by the account holder
-        id: exception
-        env:
-          GH_TOKEN: ${{ github.token }}
-          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
-          OWNER: ${{ github.repository_owner }}
-          PR: ${{ github.event.pull_request.number }}
-        run: |
-          set -euo pipefail
-          granted=$(gh api "repos/${GITHUB_REPOSITORY}/pulls/${PR}/reviews" --paginate \
-            --jq "[.[] | select(.user.login == \"${OWNER}\")
-                       | select(.commit_id == \"${HEAD_SHA}\")
-                       | select(.state != \"DISMISSED\")
-                       | select(.body | test(\"ERINEM APPROVES THIS EXCEPTION\"))] | length")
-          echo "granted=${granted}" >> "$GITHUB_OUTPUT"
-          if [ "${granted}" -gt 0 ]; then
-            echo "An exception is granted by ${OWNER} for commit ${HEAD_SHA}."
-          else
-            echo "No exception for this commit."
-          fi
-
       - name: Read what this change adds
         env:
           POSTURE_SALT: ${{ secrets.POSTURE_SALT }}
           POSTURE_BASE: ${{ github.event.pull_request.base.sha }}
           POSTURE_HEAD: ${{ github.event.pull_request.head.sha }}
-          POSTURE_EXCEPTION: ${{ steps.exception.outputs.granted }}
-          POSTURE_EXCEPTION_BY: ${{ github.repository_owner }}
+          PR_NUMBER: ${{ github.event.pull_request.number }}
+          GH_TOKEN: ${{ github.token }}
         run: node scripts/the-docs-keep-the-posture.mjs
