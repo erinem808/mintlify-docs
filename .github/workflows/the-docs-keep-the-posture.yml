@@ -1,0 +1,40 @@
+name: The docs keep the posture
+
+on:
+  pull_request:
+    types: [opened, synchronize, reopened, ready_for_review]
+  pull_request_review:
+    types: [submitted, edited, dismissed]
+
+permissions:
+  contents: read
+  pull-requests: read
+
+concurrency:
+  group: posture-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+jobs:
+  posture:
+    name: The docs keep the posture
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out the full history
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          fetch-depth: 0
+          ref: ${{ github.event.pull_request.head.sha }}
+
+      - name: Set up node
+        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '22'
+
+      - name: Read what this change adds
+        env:
+          POSTURE_SALT: ${{ secrets.POSTURE_SALT }}
+          POSTURE_BASE: ${{ github.event.pull_request.base.sha }}
+          POSTURE_HEAD: ${{ github.event.pull_request.head.sha }}
+          PR_NUMBER: ${{ github.event.pull_request.number }}
+          GH_TOKEN: ${{ github.token }}
+        run: node scripts/the-docs-keep-the-posture.mjs
